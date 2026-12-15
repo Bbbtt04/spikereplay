@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f14">
+  <title>爆能器计时 · SpikeReplay ｜ 无畏契约纯音频倒计时工具</title>
+  <meta name="description" content="SpikeReplay 是独立开发的 Windows 爆能器倒计时工具。通过本地系统音频声学特征识别《无畏契约》安放播报与提示音，不读游戏进程与内存，不会有封号风险，支持实时计时与录屏复盘。">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preload" href="assets/ravine.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="stopwatch" viewBox="0 0 44 49">
+      <g fill="none" stroke="currentColor" stroke-width="4">
+        <circle cx="21" cy="28" r="18.7"/>
+        <path d="M15 2.7h12m-6 0v6m13 6 5-6m-18 20 8-10"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m3 8 9 9 9-9"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+  </svg>
+  <main>
+    <section class="hero" id="top" aria-labelledby="title">
+      <header>
+        <div class="nav-wrap">
+          <a class="brand" href="#top"><svg aria-hidden="true"><use href="#stopwatch"/></svg>SpikeReplay</a>
+          <button class="menu button-outline" type="button" aria-expanded="false" aria-controls="nav" aria-label="打开菜单"><span></span><span></span></button>
+          <nav id="nav" aria-label="主导航">
+            <a href="#features">功能介绍</a>
+            <a href="downloads/使用说明.txt" data-guide>使用指南</a>
+            <a href="#faq">常见问题</a>
+            <a class="button-outline get" href="downloads/SpikeReplay-0.4-Windows.zip" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载软件</a>
+          </nav>
+        </div>
+      </header>
+      <div class="hero-layout">
+        <div class="intro">
+          <h1 id="title">爆能器计时</h1>
+          <p>纯音频识别《无畏契约》安放播报与音效，<br>不读游戏进程与内存，不会有封号风险。</p>
+          <div class="actions">
+            <a class="button primary" href="downloads/SpikeReplay-0.4-Windows.zip" download>
+              <svg aria-hidden="true" viewBox="0 0 28 28" fill="currentColor"><path d="M1 4.8 11.6 3.3v10H1zM13 3.1 27 1v12.3H13zM1 14.7h10.6v10L1 23.2zM13 14.7h14V27l-14-2.1z"/></svg>
+              下载 Windows 版
+            </a>
+            <button class="button button-outline demo" type="button" aria-controls="timer">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path id="action-icon" d="M5 3Q5 1.5 6.5 2.25L21 11Q22.5 12 21 13L6.5 21.75Q5 22.5 5 21Z"/></svg>
+              <span>开始演示</span>
+            </button>
+          </div>
+          <p class="meta">v0.4 <i>·</i> Windows 10 / 11 <i>·</i> 纯音频识别 <i>·</i> 无封号风险</p>
+        </div>
+        <div class="dial" id="timer" role="group" aria-label="45 秒模拟倒计时">
+          <svg class="dial-art" viewBox="0 0 480 480" aria-hidden="true" fill="none" stroke="currentColor">
+            <circle cx="240" cy="240" r="224" opacity=".10"/>
+            <circle cx="240" cy="240" r="147" opacity=".37"/>
+            <path id="ticks" opacity=".85"/>
+            <path d="M240 53v57M240 370v58M53 240h54m266 0h54" opacity=".86"/>
+            <circle class="rail" cx="240" cy="240" r="201" transform="rotate(-90 240 240)" pathLength="450" stroke-dasharray="8.6 1.4" stroke-dashoffset="-.7" opacity=".17" stroke-width="9"/>
+            <g id="segments" stroke-width="9"/>
+            <g id="hand" stroke-linecap="round"><path d="M240 22v25" stroke-width="8"/><path d="M240 22v25" stroke="white" stroke-width="4"/></g>
+          </svg>
+          <div class="time-caption">预计剩余 / 秒</div>
+          <output role="timer" aria-live="off" id="value"><span>4</span><span>5</span><span>.</span><span>0</span></output>
+          <span class="state" aria-live="polite">等待演示</span>
+        </div>
+      </div>
+      <a class="scroll" href="#features" aria-label="向下查看功能介绍"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </section>
+    <section class="features wrap" id="features" aria-labelledby="feature-title">
+      <h2 id="feature-title">功能介绍</h2>
+      <div class="feature-layout">
+        <div class="choices">
+          <div class="feature">
+            <h3><button type="button" aria-expanded="true" aria-controls="f1"><span>01</span>实时音频识别<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button></h3>
+            <p id="f1">通过 Windows 系统音频环回在本地匹配安放播报与嘀嘀声节拍，自动扣除延迟开启 45 秒倒计时。不读取游戏进程与内存、不注入不抓包，不会有封号风险。</p>
+          </div>
+          <div class="feature">
+            <h3><button type="button" aria-expanded="false" aria-controls="f2"><span>02</span>录屏自动定位<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button></h3>
+            <p id="f2" hidden>导入本地录屏，自动定位安放语音或提示音，点击时间点即可回放并复听原声。</p>
+          </div>
+          <div class="feature">
+            <h3><button type="button" aria-expanded="false" aria-controls="f3"><span>03</span>倒计时回放<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button></h3>
+            <p id="f3" hidden>从安放时刻开始倒计时。拖动进度条，或用 1 至 8 倍速回看，最后 10 秒变红，支持模拟场景与赛后战绩。</p>
+          </div>
+          <div class="feature">
+            <h3><button type="button" aria-expanded="false" aria-controls="f4"><span>04</span>顶部提示与小窗<svg class="icon" aria-hidden="true"><use href="#down"/></svg></button></h3>
+            <p id="f4" hidden>开启「顶部提示」或「桌面小窗」即可独立置顶显示倒计时。均为纯桌面独立窗口，不注入游戏画面，暂停或结束时自动隐藏。</p>
+          </div>
+          <a href="downloads/使用说明.txt" data-guide class="guide-link">查看使用指南<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="photo" aria-live="polite">
+          <img src="assets/live.png" width="920" height="600" alt="实时计时界面，纯本地音频识别安放播报并显示剩余 43.6 秒">
+          <img hidden src="assets/recording.png" width="920" height="600" loading="lazy" alt="录屏片段，播放器显示识别时间和剩余 43.8 秒">
+          <img hidden src="assets/critical.png" width="920" height="600" loading="lazy" alt="回放进入最后 10 秒，剩余时间变红">
+          <div class="hud-preview" hidden>
+            <img src="assets/hud.png" width="303" height="138" alt="安放后顶部提示显示剩余 38.6 秒">
+            <img src="assets/hud-critical.png" width="303" height="138" alt="最后 10 秒，顶部提示变红">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">常见问题</h2>
+      <details open>
+        <summary>识别原理是什么？会读游戏进程或有封号风险吗？</summary>
+        <p>完全不读取游戏进程，不会有封号风险。软件仅做纯本地音频特征识别：实时计时通过 Windows 标准系统音频环回（WASAPI Loopback）监听所选播放设备的混音输出，离线模式解码本地录屏音轨，在本地进行短时傅里叶频谱峰值匹配与后续每秒嘀嘀声（2 kHz / 4 kHz）节拍校验。全程不读写游戏进程与内存、不注入游戏画面、不 Hook 键鼠、不截屏、不抓包、不联网，也不会触发反作弊。</p>
+      </details>
+      <details>
+        <summary>需要安装或登录吗？</summary>
+        <p>无需登录。解压 Windows 版压缩包，双击 SpikeReplay.exe 即可运行。支持 Windows 10 和 11，需要 .NET Framework 4.8，无需管理员权限。当前版本尚未进行数字签名。</p>
+      </details>
+      <details>
+        <summary>监听或录屏里的声音会上传吗？</summary>
+        <p>不会。所有音频分析均在本机内存中完成，不读取麦克风，不保存或上传实时音频。离线回放仅在内存中保留复听片段。网页演示只运行模拟计时器。</p>
+      </details>
+      <details>
+        <summary>倒计时有多准？</summary>
+        <p>程序按识别到的安放时间推算 45 秒。语音播报匹配通常需要约 1.4 秒，语音被遮挡时改由提示音与后续嘀嘀声节拍确认，约需 6 至 9 秒；实时计时会自动扣除识别用时。因不读取游戏状态，仅凭声音无法确认提前拆除或回合提前结束，请手动点击「本轮结束」。</p>
+      </details>
+      <details>
+        <summary>遇到问题或有功能建议怎么联系作者？</summary>
+        <p>欢迎添加作者 QQ：<button type="button" class="copy-qq" data-copy="2393714045" title="点击复制 QQ 号">2393714045</button><small class="copy-tip" aria-live="polite"></small>。无论是识别误差、设备无声排查，还是新功能建议，都可以直接反馈。</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#stopwatch"/></svg>SpikeReplay</a>
+      <span>独立开发，与 Riot Games 及腾讯无隶属关系。<br>反馈与交流 QQ：<button type="button" class="copy-qq" data-copy="2393714045" title="点击复制 QQ 号">2393714045</button><small class="copy-tip" aria-live="polite"></small></span>
+      <div class="foot-links">
+        <a href="#top">返回顶部<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-heading">
+    <button class="close" aria-label="关闭指南" type="button" autofocus><svg viewBox="0 0 24 24" class="icon"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="guide-heading">使用指南</h2>
+    <ol>
+      <li><strong>解压并运行</strong><p>在 Windows 10 或 11 上解压压缩包，双击打开 SpikeReplay.exe，无需安装与登录。</p></li>
+      <li><strong>实时监听或导入录屏</strong><p>在「实时计时」选择出声的耳机或扬声器点击「开始监听」；或切到「离线回放」拖入本地录屏 MP4 等文件。</p></li>
+      <li><strong>查看 45 秒倒计时</strong><p>识别到安放播报或提示音节拍后自动扣除延迟开始倒计时，可开启「顶部提示」或「桌面小窗」独立置顶查看。</p></li>
+    </ol>
+    <p class="guide-note">纯本地音频特征识别，不读取游戏进程与内存、不注入不抓包，不会有封号风险。反馈与交流请联系 QQ：<button type="button" class="copy-qq" data-copy="2393714045" title="点击复制 QQ 号">2393714045</button><small class="copy-tip" aria-live="polite"></small></p>
+    <a href="downloads/使用说明.txt" target="_blank" rel="noopener" class="guide-link">查看完整说明<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+</body>
+</html>
